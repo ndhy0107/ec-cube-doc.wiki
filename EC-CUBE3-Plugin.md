@@ -6,3 +6,27 @@ Refs URL : http://downloads.ec-cube.net/manual/v3/plugin.pdf
     1. Overview
     2. Common hook point
     3. Individual hook point
+2. What you can do with a plugin
+3. Plugin create method
+    1. Plugin creating proces
+    2. File structure
+    3. Packaging
+    4. Naming convention
+4. Make a plugin
+    1. Plugin basic setting
+    2. Plugin manager
+    3. Create new page
+    4. Modification and expansion of existing functions
+        1. Expanding form
+        2. Expanding template
+        3. Expanding html content
+        4. Adding admin screen menu
+        5. If you want expanding purchase finish process.
+5. Plugin Management
+    1. Handler and Priority
+    2. Creating method of Plugin setting screen
+    3. License
+6. Reference Site
+
+
+
