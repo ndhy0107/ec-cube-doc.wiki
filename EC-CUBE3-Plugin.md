@@ -40,4 +40,4 @@ Therefore, internal process that process request and until return response will 
 In Http Kernel, there is a mechanism called `event` that allows process is inserted at each step.
 
 
-[[http_kernel_life_cycle.PNG]]
+[[images/http_kernel_life_cycle.PNG]]
