@@ -28,5 +28,8 @@ Refs URL : http://downloads.ec-cube.net/manual/v3/plugin.pdf
     3. License
 6. Reference Site
 
+___________
 
+## 1. Plugin architecture
 
+### Summary
