@@ -33,3 +33,4 @@ ___________
 ## 1. Plugin architecture
 
 ### Summary
+[[images/silex_intro.PNG]]
