@@ -112,5 +112,315 @@ version: 1.0.0
 ```
 
 ## Confirm Display
+
 Once created, open the owner store > Plugins > Plugin List of EC-CUBE 3 Management Screen.
+
 Un-registered Plugin is displayed, and "Category Content should be displayed in it"
+
+## Create other files (In advance preparation)
+
+Create other files.
+For this time, copy necessary files for study and create empty content in it.
+
+file event.yml
+```
+No description
+```
+
+file PluginManager.php
+```php
+namespace Plugin\CategoryContent;
+
+use Eccube\Plugin\AbstractPluginManager;
+
+class PluginManager extends AbstractPluginManager
+{
+
+    public function install($config, $app)
+    {
+    }
+
+    public function uninstall($config, $app)
+    {
+    }
+
+    public function enable($config, $app)
+    {
+    }
+
+    public function disable($config, $app)
+    {
+    }
+
+    public function update($config, $app)
+    {
+    }
+}
+```
+Also copy here, only namespace, class name is rewritten as necessary, method should be empty.
+
+※ In future, this work is called **initialization**.
+
+File ServiceProvider/CategoryContentServiceProvider.php
+
+```php
+<?php
+namespace Plugin\CategoryContent\ServiceProvider;
+
+use Eccube\Application;
+use Silex\Application as BaseApplication;
+use Silex\ServiceProviderInterface;
+
+class CategoryContentServiceProvider implements ServiceProviderInterface
+{
+    public function register(BaseApplication $app)
+    {
+    }
+
+    public function boot(BaseApplication $app)
+    {
+    }
+}
+```
+
+File Resource/doctrine/Plugin.CategoryContent.Entity.CategoryContent.dcm.yml
+```yml
+No description
+```
+
+File Resource/template/Admin/category.twig
+```twig
+No description
+```
+file Repository/CategoryContentRepository.php
+
+```php
+namespace Plugin\CategoryContent\Repository;
+
+use Doctrine\ORM\EntityRepository;
+
+class CategoryContentRepository extends EntityRepository
+{
+}
+```
+
+file Migration/Version20160218160500.php
+```php
+<?php
+
+namespace DoctrineMigrations;
+
+use Doctrine\DBAL\Migrations\AbstractMigration;
+use Doctrine\DBAL\Schema\Schema;
+
+class Version20160218160500 extends AbstractMigration
+{
+    public function up(Schema $schema)
+    {
+    }
+
+    public function down(Schema $schema)
+    {
+    }
+}
+```
+
+Copy initilization here
+※ Here, file name is optional, let set Version[yyyymmddHHiiss].php
+
+file Form/Extension/CategoryContentExtension.php
+```php
+namespace Plugin\CategoryContent\Form\Extension;
+
+use Symfony\Component\Form\AbstractTypeExtension;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormView;
+
+class CategoryContentExtension extends AbstractTypeExtension
+{
+    public function buildForm(FormBuilderInterface $builder, array $options)
+    {
+    }
+
+    public function buildView(FormView $view, FormInterface $form, array $options)
+    {
+    }
+
+    public function getExtendedType()
+    {
+    }
+}
+```
+
+file Entity/CategoryContent.php
+```php
+<?php
+
+namespace Plugin\CategoryContent\Entity;
+
+class CategoryContent extends \Eccube\Entity\AbstractEntity
+{
+}
+```
+
+file CategoryContentEvent.php
+```
+No description
+```
+
+Until now, the file structure is as following. Advance preparation is now completed.
+
+```
+Plugin Root Folder
+├── CategoryContentEvent.php
+├── config.yml
+├── Entity
+│      └── CategoryContent.php
+├── event.yml
+├── LICENSE.txt
+├── Migration
+│      └── Version20160218160500.php
+├── PluginManager.php
+├── Repository
+│      └── CategoryContentRepository.php
+├── Resource
+│       ├── doctrine
+│       │      └── Plugin.CategoryContent.Entity.CategoryContent.dcm.yml
+└── ServiceProvider
+        └── CategoryContentServiceProvider.php
+```
+
+## Table Defination
+
+Let's create database table for save content, which is the specification of the plugin.
+To create database, we use the function called Migration. 
+Let's define the migration file as following.
+
+
+file Migration/Version20160218160500.php
+```php
+<?php
+
+namespace DoctrineMigrations;
+
+use Doctrine\DBAL\Migrations\AbstractMigration;
+use Doctrine\DBAL\Schema\Schema;
+
+class Version20160218160500 extends AbstractMigration
+{
+    public function up(Schema $schema)
+    {
+        $this->createPluginTable($schema);
+    }
+
+    public function down(Schema $schema)
+    {
+        $schema->dropTable('plg_category_content');
+    }
+
+    protected function createPluginTable(Schema $schema)
+    {
+        $table = $schema->createTable("plg_category_content");
+        $table->addColumn('category_id', 'integer');
+        $table->addColumn('content', 'text', array('notnull' => false));
+        $table->setPrimaryKey(array('category_id'));
+    }
+}
+```
+
+## Create Plugin Manager
+After migration file is created, let's define a plugin manager to create table.
+file PluginManager.php
+
+```php
+<?php
+namespace Plugin\CategoryContent;
+
+use Eccube\Plugin\AbstractPluginManager;
+
+class PluginManager extends AbstractPluginManager
+{
+    // インストール時にマイグレーションの「up」メソッドを実行します
+    public function install($config, $app)
+    {
+        $this->migrationSchema($app, __DIR__.'/Migration', $config['code']);
+    }
+
+    // アンインストール時にマイグレーションの「down」メソッドを実行します
+    public function uninstall($config, $app)
+    {
+        $this->migrationSchema($app, __DIR__.'/Migration', $config['code'], 0);
+    }
+
+    // プラグイン有効時に、指定の処理 (ファイルのコピーなど) を実行できます。(今回はなし)
+    public function enable($config, $app)
+    {
+
+    }
+
+    // プラグイン無効時に、指定の処理 ( ファイルの削除など ) を実行できます。(今回はなし)
+    public function disable($config, $app)
+    {
+
+    }
+
+    // プラグインアップデート時に、指定の処理を実行できます。(今回はなし)
+    public function update($config, $app)
+    {
+
+    }
+}
+```
+
+## Create Table
+Start up the console, execute install plugin by command. At that time, the table is created via the plugin manager.
+
+```
+$cd EC-CUBE3 root directory
+$php app/console plugin:develop install --code CategoryContent
+```
+
+## Confirm Table
+Acccess to Database, confirm table [plg_category_content] is created.
+
+## Entity Definition
+For regist/update form information, we use the database, but the database information is operated through the entity.
+
+File Entity/CategoryContent.php
+```php
+<?php
+namespace Plugin\CategoryContent\Entity;
+
+class CategoryContent extends \Eccube\Entity\AbstractEntity
+{
+    private $id;
+
+    private $content;
+
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    public function setId($id)
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
+    public function getContent()
+    {
+        return $this->content;
+    }
+
+    public function setContent($content)
+    {
+        $this->content = $content;
+
+        return $this;
+    }
+}
+```
+
