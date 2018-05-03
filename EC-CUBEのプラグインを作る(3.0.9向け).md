@@ -6,6 +6,7 @@ In version 3.0.9, the mechanism of Plugin has changed significantly. Since there
 
 # Reference Material
 ● プラグイン仕様書 (Plugin Specification)
+
 ● カテゴリコンテンツプラグイン (Category Content Plugin)
 
 # Develop Plugin in version 3.0.9
