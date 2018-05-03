@@ -18,7 +18,7 @@ Before version 3.0.9, plugin is created by the following procedure:
 
 In version 3.0.9, to improve development efficiency, the following functions is added.
 
-1. Display list of not-installed pluggin.
+1. Display list of not-installed Plugin.
 2. General operation install plugin by console command.
 
 
@@ -39,3 +39,13 @@ EC-CUBE3ルートディレクトリ
 │       │      ├── CategoryContent  ☆Folder Plugin create this time
 ```
 
+For that reason, Im this time, I will create a plugin folder in that above folder and do the business in side of it.
+
+# Plugin created in this tutorial
+
+Try to make Category Content.
+Specification as below
+```
+Admin Screen: Product Management > In Category Management Screen, add item form that can input content.
+Font : In screen list product, in case of Category that is created, display content.
+```
