@@ -99,4 +99,18 @@ Create by the following procedure
 # Until Installation
 
 ## Create required files and configuration file
+Let's do it.
 
+At first, create Plugin Directory and file config.yml
+
+File config.yml as following
+
+```yml
+name: カテゴリコンテンツプラグイン
+code: CategoryContent
+version: 1.0.0
+```
+
+## Confirm Display
+Once created, open the owner store > Plugins > Plugin List of EC-CUBE 3 Management Screen.
+Un-registered Plugin is displayed, and "Category Content should be displayed in it"
