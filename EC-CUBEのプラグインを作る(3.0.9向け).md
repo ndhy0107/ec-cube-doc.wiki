@@ -424,3 +424,59 @@ class CategoryContent extends \Eccube\Entity\AbstractEntity
 }
 ```
 
+Define the item of the database to be created as property (private) and describe the getter/setter for it.
+
+
+## dcm.yml definition
+To save the data held in Entity to the Database, define information related to database in file dcm.yml
+
+File Resource/doctrine/Plugin.CategoryContent.Entity.CategoryContent.dcm.yml
+
+```yml
+Plugin\CategoryContent\Entity\CategoryContent:
+    type: entity
+    table: plg_category_content
+    repositoryClass: Plugin\CategoryContent\Repository\CategoryContentRepository
+    id:
+        id:
+            type: integer
+            nullable: false
+            unsigned: false
+            id: true
+            column: category_id
+            generator:
+                strategy: NONE
+    fields:
+        content:
+            type: text
+            nullable: true
+    lifecycleCallbacks: {  }
+```
+
+# Construction of Plugin
+## Create Event
+Add a form item so that you can enter content in Product Management > Category Registration on the admin screen.
+From here, in version 3.0.9 we use newly defined hook point (event).
+To use hook point, we define as following.
+```
+- Specify class name of event class in file config.yml
+- In file event.yml, specify the hook point to use and method of event class.
+- Create Event Class
+```
+
+## Modify config.yml
+In file config.yml, modify the event class name.
+
+```yml
+name: カテゴリコンテンツプラグイン
+code: CategoryContent
+version: 1.0.0
+event: CategoryContentEvent ★ Specify event class
+```
+## Create file event.yml
+In controller of Category Registration of Admin Screen, the following hook points are defined.
+
+```yml
+- admin.product.category.index.initialize
+- admin.product.category.index.complete
+```
