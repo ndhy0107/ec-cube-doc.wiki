@@ -49,3 +49,25 @@ Specification as below
 Admin Screen: Product Management > In Category Management Screen, add item form that can input content.
 Font : In screen list product, in case of Category that is created, display content.
 ```
+
+# Plugin Creating Flow
+Create by the following procedure
+
+### Plugin Installation (folder of installation) Preparation
+
+#### Basic Configuration
+1. Create directory.
+2. create config.yml
+    ※ confirm display
+3. Create other file (prepare in advance)
+
+#### Creating of Defination of Table
+1. Create migration file.
+2. Create plugin manager.
+3. Create table (Execute file migration)
+     ※ confirm database
+
+4. Create Entity.
+5. Create file dcm.yml
+
+
