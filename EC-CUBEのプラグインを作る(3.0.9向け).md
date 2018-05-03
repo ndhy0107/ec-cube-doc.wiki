@@ -70,4 +70,33 @@ Create by the following procedure
 4. Create Entity.
 5. Create file dcm.yml
 
+## Plugin Construction
+
+#### Create event
+1. Modify file config.yml
+2. Create file event.yml
+3. Create event class.
+
+     ※ action confirm
+
+## Try create form
+1. add item to form
+2. modify file event.yml
+3. modify event class (add registration process)
+4. create service provider.
+5. modify file config.yml
+6. data registration
+
+     ※ action confirm
+
+## Display on Product list
+1. modify file event.yml
+2. modify event class (add process display in front screen)
+3. create file Twig.
+
+     ※ display confirm
+
+# Until Installation
+
+## Create required files and configuration file
 
