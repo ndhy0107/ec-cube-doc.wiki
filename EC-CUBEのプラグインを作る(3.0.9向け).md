@@ -480,3 +480,11 @@ In controller of Category Registration of Admin Screen, the following hook point
 - admin.product.category.index.initialize
 - admin.product.category.index.complete
 ```
+This time, since we add form item, we use ininitalize method.
+
+file event.yml
+```yml
+admin.product.category.index.initialize: ★Hook point of Category Controller
+    - [onAdminProductCategoryInit, NORMAL]  ★Method Name
+```
+
